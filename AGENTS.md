@@ -1,6 +1,6 @@
 # reesun.github.io
 
-Alexander 的个人站「梦开始的地方」，Hugo 站点，发布在 https://www.reesun.xyz/。文章只写 `content/<分类>/YYYY-MM-DD-slug.md`，然后运行 `hugo`。不要手改 `docs/`。2015–2016 的旧文正文按原文保留，除非用户点名某一处。
+Alexander 的个人站「梦开始的地方」，Hugo + PaperMod，发布在 https://www.reesun.xyz/。主题是 `themes/PaperMod`（git submodule）。文章只写 `content/<分类>/YYYY-MM-DD-slug.md`，然后运行 `hugo`。不要手改 `docs/`，也不要恢复已删掉的自定义版式。2015–2016 的旧文正文按原文保留，除非用户点名某一处。
 
 ## 发布
 
@@ -44,16 +44,16 @@ description: "一句话摘要"
 
 ## 版式
 
-- 导航固定六项，顺序不要改：首页 `/`、技术 `/tech/`、管理 `/manage/`、随笔 `/essay/`、阅读 `/reading/`、GitHub。当前分类加 `aria-current="page"`。`/writing/` 是总目，不进导航。
-- 窄屏导航换行后靠右，不要改回 `flex-start`。
-- 样式在 `static/css/site.css`。改完把 `layouts/partials/head.html` 和 `layouts/404.html` 里的 `?v=7` 一起加一。
-- 首页页脚才有备案 `京ICP备18032089号-4` 和 `reesun视界随笔`。
-- 2017 年以前的文章自动加「按当时的记录保留」。新文章不要加。
-- 站名、署名、邮箱：`梦开始的地方`、`Alexander`、`huang@reesun.xyz`。域名 `www.reesun.xyz` 写在 `static/CNAME`，不要改，除非用户明确要求。
+- 主题是 PaperMod。不要在 `layouts/` 里覆盖 `baseof`、`single`、`list`，否则主题不会生效。只保留 `layouts/_partials/breadcrumbs.html`（去掉 ugly URL 的 `index.html`）和 `layouts/sitemap.xml`。
+- 导航固定六项，顺序不要改：首页 `/`、技术 `/tech/`、管理 `/manage/`、随笔 `/essay/`、阅读 `/reading/`、GitHub。`/writing/` 是总目，不进导航。
+- `uglyURLs = true` 必须是配置文件顶部的标量。文章输出必须是 `docs/writing/<slug>.html`，不能是目录。
+- `disableKinds` 含 `taxonomy` 和 `term`。不要再开 tags/categories。
+- `hugo` 会清空 `docs/`。`static/` 里的 `CNAME`、`.nojekyll`、`favicon.svg` 会复制进去。改主题后先 `git submodule update --init`。
+- 链接都是 `/` 开头。预览必须把 `docs/` 当作站点根。
 
 ## 容易踩的地方
 
-- `uglyURLs = true` 才能让文章输出成 `/writing/slug.html`。关掉后会变成目录，旧链接失效。
+- `uglyURLs = true` 才能让文章输出成 `/writing/slug.html`。关掉后会变成目录，旧链接失效。改完用 `hugo config` 确认 `uglyurls = true`，再看输出路径。
 - `disableKinds` 含 `taxonomy` 和 `term`。不要再开 tags/categories，分类已经是 section。
 - `hugo` 会清空 `docs/`。不要把只存在于 `docs/` 的文件当源文件改。
 - 链接都是 `/` 开头。预览必须把 `docs/` 当作站点根。

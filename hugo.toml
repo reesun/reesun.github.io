@@ -1,14 +1,22 @@
 baseURL = "https://www.reesun.xyz/"
 locale = "zh-CN"
+defaultContentLanguage = "zh"
 title = "梦开始的地方"
+theme = "PaperMod"
 publishDir = "docs"
 uglyURLs = true
 disableHugoGeneratorInject = true
 disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+mainSections = ["tech", "manage", "essay", "reading"]
+copyright = "© 2015–2026 Alexander"
 
 [build]
   [build.cleanDestinationDir]
     enable = true
+
+[pagination]
+  pagerSize = 10
 
 [permalinks]
   [permalinks.page]
@@ -18,7 +26,7 @@ disableKinds = ["taxonomy", "term"]
     reading = "/writing/:filename"
 
 [outputs]
-  home = ["HTML", "RSS"]
+  home = ["HTML", "RSS", "JSON"]
   section = ["HTML"]
   page = ["HTML"]
 
@@ -28,10 +36,53 @@ disableKinds = ["taxonomy", "term"]
   rel = "alternate"
 
 [params]
+  env = "production"
   description = "Alexander 的个人站点。技术架构笔记，以及 2015 到 2016 年留下的记录。"
   author = "Alexander"
-  email = "huang@reesun.xyz"
-  github = "https://github.com/reesun"
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowWordCount = false
+  ShowRssButtonInSectionTermList = false
+  UseHugoToc = true
+  ShowToc = true
+  disableSpecial1stPost = true
+  disableScrollToTop = false
+
+  [params.assets]
+    favicon = "/favicon.svg"
+    favicon16x16 = "/favicon.svg"
+    favicon32x32 = "/favicon.svg"
+    apple_touch_icon = "/favicon.svg"
+    safari_pinned_tab = "/favicon.svg"
+    disableHLJS = true
+
+  [params.label]
+    text = "Alexander"
+    icon = "/favicon.svg"
+    iconHeight = 28
+
+  [params.homeInfoParams]
+    Title = "梦开始的地方"
+    Content = """
+大学时写过小内核，有些零散的记录。曾做过数据分析与推荐，目前在一家互联网公司，负责技术架构。
+
+个人拙见：互联网本质是，把信息放到网上，以适当形式组织起来并展现，方便需要的人士获取。要学的还有很多，技术是一方面，另一方面是行业知识。
+"""
+
+  [params.footer]
+    text = "[京ICP备18032089号-4](https://beian.miit.gov.cn/) reesun视界随笔"
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/reesun"
+
+  [[params.socialIcons]]
+    name = "email"
+    url = "mailto:huang@reesun.xyz"
 
 [[menus.main]]
   name = "首页"
@@ -67,3 +118,5 @@ disableKinds = ["taxonomy", "term"]
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+  [markup.highlight]
+    noClasses = false

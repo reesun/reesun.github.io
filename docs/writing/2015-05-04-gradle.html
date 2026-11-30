@@ -1,35 +1,239 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gradle基本使用 · 梦开始的地方</title>
+<html lang="zh" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Gradle基本使用 | 梦开始的地方</title>
+<meta name="keywords" content="">
 <meta name="description" content="从 Maven 换到 Gradle 时补的一份使用笔记。">
+<meta name="author" content="Alexander">
 <link rel="canonical" href="https://www.reesun.xyz/writing/2015-05-04-gradle.html">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="梦开始的地方" href="/rss.xml">
-<meta property="og:title" content="Gradle基本使用 · 梦开始的地方">
-<meta property="og:description" content="从 Maven 换到 Gradle 时补的一份使用笔记。">
-<meta property="og:url" content="https://www.reesun.xyz/writing/2015-05-04-gradle.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="梦开始的地方">
-<meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="/css/site.css?v=7">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.95ae6e9689bd0037456375629f411acbf8ed76e0e9a7599900ad281f9526dee6.css" integrity="sha256-la5ulom9ADdFY3Vin0Eay/jtduDpp1mZAK0oH5Um3uY=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.reesun.xyz/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.reesun.xyz/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.reesun.xyz/favicon.svg">
+<link rel="apple-touch-icon" href="https://www.reesun.xyz/favicon.svg">
+<link rel="mask-icon" href="https://www.reesun.xyz/favicon.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="zh" href="https://www.reesun.xyz/writing/2015-05-04-gradle.html">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
 
-</head>
-<body>
-  <div class="page">
-    <header class="site-header">
-  <a class="wordmark" href="/">Alexander</a>
-  <nav class="menu"><a href="/">首页</a><a href="/tech/" aria-current="page">技术</a><a href="/manage/">管理</a><a href="/essay/">随笔</a><a href="/reading/">阅读</a><a href="https://github.com/reesun">GitHub</a></nav>
-</header>
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
 
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://www.reesun.xyz/writing/2015-05-04-gradle.html">
+  <meta property="og:site_name" content="梦开始的地方">
+  <meta property="og:title" content="Gradle基本使用">
+  <meta property="og:description" content="从 Maven 换到 Gradle 时补的一份使用笔记。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="tech">
+    <meta property="article:published_time" content="2015-05-04T00:00:00+00:00">
+    <meta property="article:modified_time" content="2015-05-04T00:00:00+00:00">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Gradle基本使用">
+  <meta name="twitter:description" content="从 Maven 换到 Gradle 时补的一份使用笔记。">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [, 
+    {
+      "@type": "ListItem",
+      "position":  5 ,
+      "name": "Gradle基本使用",
+      "item": "https://www.reesun.xyz/writing/2015-05-04-gradle.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Gradle基本使用",
+  "name": "Gradle基本使用",
+  "description": "从 Maven 换到 Gradle 时补的一份使用笔记。",
+  "keywords": [
     
-<article class="article">
-  <p class="meta"><a href="/tech/">技术</a> · <time datetime="2015-05-04">2015.05.04</time></p>
-  <h1>Gradle基本使用</h1>
-  <div class="prose">
-    <p>最近逐步的从 Maven 切换到 Gradle 上。抽时间补点文章吧。</p>
+  ],
+  "articleBody": "最近逐步的从 Maven 切换到 Gradle 上。抽时间补点文章吧。\nGradle简介 Gradle 是一款基于Groovy语言、免费开源的构建工具，它既保持了 Maven 的优点，又通过使用 Groovy 定义的 DSL 克服了 Maven 中使用 XML 繁冗以及不灵活的缺点。\nGradle 官方网站：http://gradle.org/\n安装 安装说明： 官方文档： 从官网直接下载编译好的版本，配置相应的路径即可。\nMac brew 安装：命令如下\n$ brew install gradle Linux (待续)\nWindows (待续)\n检测是否安装成功 执行如下命令，查看当先gradle版本信息\n$ gradle -v 如果安装成功，将有如下信息\n------------------------------ Gradle 2.3 ------------------------------ Build time: 2015-02-16 05:09:33 UTC Build number: none Revision: 586be72bf6e3df1ee7676d1f2a3afd9157341274\nGroovy: 2.3.9 Ant: Apache Ant(TM) version 1.9.3 compiled on December 23 2013 JVM: 1.8.0_40 (Oracle Corporation 25.40-b25) OS: Mac OS X 10.10.2 x86_64\n简单使用 Gradle 使用 约定优于配置(Convention over Configuration)的理念。使用与maven兼容的目录结构布局。完全按照约定的目录结构来布置工程文件，会大大简化编译配置文件。\n除了常见的src/main/java等目录，默认的 web 应用程序根目录为 src/main/webapp，也就是包含 WEB-INF 目录的上一级目录。如果工程没有完全依照约定布局，可以通过脚本文件指定相应的路径。\nGradle 中有两个最基本的对象：project 和 task。每个 Gradle 的构建由一个 project 对象来表达，它代表着需要被构建的组件或者构建的整个项目。每个 project 对象由一个或者多个 task 对象组成。\nGradle 已经自带了很多 pugins，可以满足大部分的常见构建任务。\nGradle 的默认构建脚本文件为工程根目录下的 build.gradle。\n创建项目 作为测试，创建一个 test 目录，然后通过下面命令来初始化一个项目：\n$ mkdir GradleTest $ cd GradleTest $ gradle init 成功后有如下信息：\n$ gradle init :wrapper :init BUILD SUCCESSFUL\nTotal time: 3.499 secs\n可以看到生成了 gradle 的一些配置文件。接下来在 build.gradle 文件中添加下面代码，可以支持生成 jar 包：\napply plugin: 'java'\n这就是你定义一个Java项目所需要做的一切。这就会在你项目里使用Java插件，该插件会给你的项目增加很多任务。\nGradle 期望在 src/main/java 路径下找到你项目的源代码，并且测试在 src/test/java 路径下的代码。同时，在src/main/resources 路径下的文件也会作为资源文件包含在JAR包中，并且 src/test/resources 下的所有文件会包含在 classpath 下以运行测试程序。所有的输出文件都生成在 build 目录下，JAR 包生成在 build/libs 目录下。\n运行下面命令即可生成 jar 包：\napply plugin: 'java' jar { manifest { attributes 'Main-Class':'com.come2art.hello.Hello' } } 通常，JAR 包需要被发布到某个地方。为了完成这个功能，你需要告诉 Gradle 把 JAR 包发布到哪里。在 Gradle 中，如 JAR 之类的压缩包都被发布到库中。在我们的样例中，我们将会发布到本地仓库。你也可以发布到一个或多个远端地址。\n发布 jar 包添加如下配置：\nuploadArchives { repositories { flatDir { dirs 'repos' } } } 此外，你还可以添加下面代码，引入 Eclipse 插件以支持生成 Eclipse 工程：\napply plugin: 'eclipse' 添加Maven库：\nrepositories { mavenCentral() } 如果想添加依赖，也是非常简单，例如添加 junit 依赖：\ndependencies { testCompile group: 'junit', name: 'junit', version: '4.11' } gradle 便会自动地到 junit 服务器下载 junit.*.jar，以及它所依赖的 jar 包。\n常用的依赖：\ncompile：编译生产代码的依赖环境，即src/main/下 runtime：生产代码运行时的依赖（包含编译生产代码时的依赖） testCompile：编译测试代码的依赖环境，即src/test下 testRuntime：测试代码运行时的依赖（包含编译测试代码时的依赖） 当然，也可以直接依赖本地的 jar 包，例如：\napply plugin: 'java' dependencies { compile fileTree(dir: 'libs', include: '*.jar') } 也可以通过 buildscript{} 中添加依赖的方式，将相关 jar 包加入到 classpath 中，如：\nbuildscript { repositories { mavenCentral() } dependencies { classpath group: 'commons-codec', name: 'commons-codec', version: '1.2' } } 其他使用 创建项目目录结构 gradle 不像 maven 那样有固定的项目结构，gradle 原生 API 是不支持的，要想做到这一点，我们可以自定义一个 task。\napply plugin: 'idea' apply plugin: 'java' apply plugin: 'war' task createJavaProject \u003c\u003c { sourceSets*.java.srcDirs*.each { it.mkdirs() } sourceSets*.resources.srcDirs*.each { it.mkdirs()} }\ntask createWebProject(dependsOn: 'createJavaProject') \u003c\u003c { def webAppDir = file(\"$webAppDirName\") webAppDir.mkdirs() }\n然后运行下面命令：\n$ gradle createJavaProject 另外，还可以使用 gradle templates 创建项目目录结构，这里不做研究。\n更加标准的方法是使用 gradle 自带的插件创建项目目录结构，例如创建 java 项目结构：\n$ gradle init --type java-library $ tree -L 4\n. ├── build.gradle ├── gradle │ └── wrapper │ ├── gradle-wrapper.jar │ └── gradle-wrapper.properties ├── gradlew ├── gradlew.bat ├── settings.gradle └── src ├── main │ └── java │ └── Library.java └── test └── java └── LibraryTest.java\n7 directories, 8 files\n如果想要导入到 idea 中，先执行下面命令：\n修改build.gradle , 添加idea 插件\napply plugin: 'idea' 执行如下命令：\n$ gradle idea 针对JAVA，从Maven迁到Gradle 如何将一个 java 项目从maven迁移到 gradle 呢？gradle 集成了一个很方便的插件：Build Init Plugin，使用这个插件可以很方便地创建一个新的 gradle 项目，或者将其它类型的项目转换为 gradle 项目。\n要将 maven 项目转换为 gradle 项目，只需要在项目的 pom 文件所在的目录下执行以下命令：\n$ gradle init --type pom 上面的命令会根据 pom 文件自动生成 gradle 项目所需的文件和配置，然后以 gradle 项目重新导入即可。\n",
+  "wordCount" : "424",
+  "inLanguage": "zh",
+  "datePublished": "2015-05-04T00:00:00Z",
+  "dateModified": "2015-05-04T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Alexander"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.reesun.xyz/writing/2015-05-04-gradle.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "梦开始的地方",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.reesun.xyz/favicon.svg"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://www.reesun.xyz/" accesskey="h" title="Alexander (Alt + H)">
+                <img src="https://www.reesun.xyz/favicon.svg" alt=""
+                    height="28">Alexander</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.reesun.xyz/" title="首页">
+                    <span>首页</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.reesun.xyz/tech/" title="技术">
+                    <span>技术</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.reesun.xyz/manage/" title="管理">
+                    <span>管理</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.reesun.xyz/essay/" title="随笔">
+                    <span>随笔</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.reesun.xyz/reading/" title="阅读">
+                    <span>阅读</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://github.com/reesun" title="GitHub">
+                    <span>GitHub</span>&nbsp;
+                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <path d="M15 3h6v6"></path>
+                        <path d="M10 14L21 3"></path>
+                    </svg>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">主页</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/tech/">技术</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
+    <h1 class="post-title entry-hint-parent">
+      Gradle基本使用
+    </h1>
+    <div class="post-description">
+      从 Maven 换到 Gradle 时补的一份使用笔记。
+    </div>
+    <div class="post-meta">
+
+<span title='2015-05-04T00:00:00+00:00'>2015年5月4日</span>&nbsp;·&nbsp;<span>2 分钟</span>&nbsp;·&nbsp;<span>Alexander</span>
+
+</div>
+  </header> <details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">目录</span>
+    </summary>
+
+    <div class="inner"><nav id="TableOfContents"></nav>
+    </div>
+</details>
+
+  <div class="post-content md-content"><p>最近逐步的从 Maven 切换到 Gradle 上。抽时间补点文章吧。</p>
 <h2>Gradle简介</h2>
 <p>Gradle 是一款基于<a href="http://groovy-lang.org/">Groovy</a>语言、免费开源的构建工具，它既保持了 <a href="http://maven.apache.org/">Maven</a> 的优点，又通过使用 Groovy 定义的 DSL 克服了 Maven 中使用 XML 繁冗以及不灵活的缺点。</p>
 <p>Gradle 官方网站：<a href="http://gradle.org/">http://gradle.org/</a></p>
@@ -182,16 +386,171 @@ webAppDir.mkdirs()
 <pre><code>$ gradle init --type pom</code></pre>
 <p>上面的命令会根据 pom 文件自动生成 gradle 项目所需的文件和配置，然后以 gradle 项目重新导入即可。</p>
 
+
   </div>
-  <p class="colophon">写于 2015.05.04，按当时的记录保留。</p>
-  <p class="back"><a href="/tech/">返回技术</a></p>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="https://www.reesun.xyz/writing/2015-05-06-redis.html">
+    <span class="title">« 上一页</span>
+    <span>Redis配置说明</span>
+  </a>
+  <a class="next" href="https://www.reesun.xyz/writing/2015-04-09-power-of-now.html">
+    <span class="title">下一页 »</span>
+    <span>读《当下的力量》</span>
+  </a>
+</nav>
+
+  </footer>
 </article>
+    </main>
+    
+<footer class="footer">
+        <span>© 2015–2026 Alexander</span> · 
+        <a href="https://beian.miit.gov.cn/">京ICP备18032089号-4</a> reesun视界随笔 · 
 
-    <footer class="site-footer">
-  <span>© 2015–2026 Alexander</span>
-  <a href="mailto:huang@reesun.xyz">huang@reesun.xyz</a>
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
 </footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
 
-  </div>
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = '复制';
+
+        function copyingDone() {
+            copybutton.innerHTML = '已复制！';
+            setTimeout(() => {
+                copybutton.innerHTML = '复制';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
 </body>
+
 </html>

@@ -1,83 +1,391 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>技术 · 梦开始的地方</title>
-<meta name="description" content="工具、系统和架构相关的记录。">
-<link rel="canonical" href="https://www.reesun.xyz/tech/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="梦开始的地方" href="/rss.xml">
-<meta property="og:title" content="技术 · 梦开始的地方">
-<meta property="og:description" content="工具、系统和架构相关的记录。">
-<meta property="og:url" content="https://www.reesun.xyz/tech/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="梦开始的地方">
-<meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="/css/site.css?v=7">
+<html lang="zh" dir="auto" data-theme="auto">
 
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>技术 | 梦开始的地方</title>
+<meta name="keywords" content="">
+<meta name="description" content="工具、系统和架构相关的记录。">
+<meta name="author" content="Alexander">
+<link rel="canonical" href="https://www.reesun.xyz/tech/index.html">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.95ae6e9689bd0037456375629f411acbf8ed76e0e9a7599900ad281f9526dee6.css" integrity="sha256-la5ulom9ADdFY3Vin0Eay/jtduDpp1mZAK0oH5Um3uY=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.reesun.xyz/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.reesun.xyz/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.reesun.xyz/favicon.svg">
+<link rel="apple-touch-icon" href="https://www.reesun.xyz/favicon.svg">
+<link rel="mask-icon" href="https://www.reesun.xyz/favicon.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="zh" href="https://www.reesun.xyz/tech/index.html">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://www.reesun.xyz/tech/index.html">
+  <meta property="og:site_name" content="梦开始的地方">
+  <meta property="og:title" content="技术">
+  <meta property="og:description" content="工具、系统和架构相关的记录。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="技术">
+  <meta name="twitter:description" content="工具、系统和架构相关的记录。">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "技术",
+      "item": "https://www.reesun.xyz/tech/index.html"
+    }
+  ]
+}
+</script>
 </head>
-<body>
-  <div class="page">
-    <header class="site-header">
-  <a class="wordmark" href="/">Alexander</a>
-  <nav class="menu"><a href="/">首页</a><a href="/tech/" aria-current="page">技术</a><a href="/manage/">管理</a><a href="/essay/">随笔</a><a href="/reading/">阅读</a><a href="https://github.com/reesun">GitHub</a></nav>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://www.reesun.xyz/" accesskey="h" title="Alexander (Alt + H)">
+                <img src="https://www.reesun.xyz/favicon.svg" alt=""
+                    height="28">Alexander</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.reesun.xyz/" title="首页">
+                    <span>首页</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.reesun.xyz/tech/" title="技术">
+                    <span>技术</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.reesun.xyz/manage/" title="管理">
+                    <span>管理</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.reesun.xyz/essay/" title="随笔">
+                    <span>随笔</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.reesun.xyz/reading/" title="阅读">
+                    <span>阅读</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://github.com/reesun" title="GitHub">
+                    <span>GitHub</span>&nbsp;
+                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <path d="M15 3h6v6"></path>
+                        <path d="M10 14L21 3"></path>
+                    </svg>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header"><nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">主页</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
+  <h1>
+    技术
+  </h1>
+  <div class="post-description">
+    工具、系统和架构相关的记录。
+  </div>
 </header>
 
-    
-<section class="page-head">
-  <h1>技术</h1>
-  <p>工具、系统和架构相关的记录。</p>
-</section>
-<ol class="index">
-<li>
-  <a class="row" href="/writing/2015-06-13-storm.html">
-    <span class="num">01</span>
-    <span class="when">2015.06.13<b>技术</b></span>
-    <span class="what">
-      <span class="title">Storm Tutorial 中文版</span>
-      <span class="excerpt">Storm 官方教程的简体中文译本，从建表、查询到引用关系。</span>
-    </span>
-  </a>
-</li>
-<li>
-  <a class="row" href="/writing/2015-05-13-proc-status.html">
-    <span class="num">02</span>
-    <span class="when">2015.05.13<b>技术</b></span>
-    <span class="what">
-      <span class="title">linux查看进程信息 /proc/:pid/status</span>
-      <span class="excerpt">用 /proc/&lt;pid&gt;/status 看进程状态、内存和信号。</span>
-    </span>
-  </a>
-</li>
-<li>
-  <a class="row" href="/writing/2015-05-06-redis.html">
-    <span class="num">03</span>
-    <span class="when">2015.05.06<b>技术</b></span>
-    <span class="what">
-      <span class="title">Redis配置说明</span>
-      <span class="excerpt">Redis 配置项说明：守护进程、持久化、主从和连接限制。</span>
-    </span>
-  </a>
-</li>
-<li>
-  <a class="row" href="/writing/2015-05-04-gradle.html">
-    <span class="num">04</span>
-    <span class="when">2015.05.04<b>技术</b></span>
-    <span class="what">
-      <span class="title">Gradle基本使用</span>
-      <span class="excerpt">从 Maven 换到 Gradle 时补的一份使用笔记。</span>
-    </span>
-  </a>
-</li>
-</ol>
-
-
-    <footer class="site-footer">
-  <span>© 2015–2026 Alexander</span>
-  <a href="mailto:huang@reesun.xyz">huang@reesun.xyz</a>
-</footer>
-
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Storm Tutorial 中文版
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Storm 是一个 Python ORM 库，本文是 Storm 官方教程 的简体中文翻译版。
+项目 Github 库： https://github.com/huangz1990/storm_orm_tutorial_cn 。
+跑起来再说！ 这份 Storm 教程包含在源代码 tests/tutorial.txt 当中，因此它会被测试并保持更新。
+Ubuntu 的 Storm 包由 Storm 团队提供：
+sudo apt-add-repository ppa:storm/ppa sudo apt-get update sudo apt-get install python-storm 载入 让我们从往命名空间(namespace)载入一些名字(names)开始。
+&gt;&gt;&gt; from storm.locals import * &gt;&gt;&gt; 基本定义 现在，我们定义一种用几项属性来描述信息的类型(type)，用它来作映射。
+&gt;&gt;&gt; class Person(object): ... __storm_table__ = &#34;person&#34; ... id = Int(primary=True) ... name = Unicode() 注意，这个定义没有使用任何 Storm 定义的 base 类或构造函数。
+创建一个数据库以及仓库(store) 我们还是什么都没讲到，因此，让我们来定义一个储存在内存中的 SQLite 数据库，以及使用该数据库的仓库来玩玩。
+&gt;&gt;&gt; database = create_database(&#34;sqlite:&#34;) &gt;&gt;&gt; store = Store(database) &gt;&gt;&gt; 目前，有三种数据库被支持： SQLite ， MySQL 以及 PostgreSQL 。 create_database 函数接受 URI 作为参数，就像这样：
+...</p>
   </div>
+  <footer class="entry-footer">
+
+<span title='2015-06-13T00:00:00+00:00'>2015年6月13日</span>&nbsp;·&nbsp;<span>7 分钟</span>&nbsp;·&nbsp;<span>Alexander</span></footer>
+  <a class="entry-link" aria-label="post link to Storm Tutorial 中文版" href="https://www.reesun.xyz/writing/2015-06-13-storm.html"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">linux查看进程信息 /proc/:pid/status
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>linux中可以通过/proc/&lt;pid&gt;/staus查看进程的相关信息。包括内存使用等情况
+$ cat /proc/9744/status Name: gedit /进程的程序名/ State: S (sleeping) /进程的状态信息/ Tgid: 9744 /线程组号/ Pid: 9744 /进程pid/ PPid: 7672 /父进程的pid/ TracerPid: 0 /跟踪进程的pid/ Uid: 1000 1000 1000 1000 /uid euid suid fsuid/ Gid: 1000 1000 1000 1000 /gid egid sgid fsgid/ FDSize: 256 /文件描述符的最大个数，file-&gt;fds/ Groups: 0 4 20 24 25 29 30 44 46 107 109 115 124 1000 /启动该进程的用户所属的组的id/ VmPeak: 60184 kB /进程地址空间的大小/ VmSize: 60180 kB /进程虚拟地址空间的大小reserved_vm：进程在预留或特殊的内存间的物理页/ VmLck: 0 kB /进程已经锁住的物理内存的大小.锁住的物理内存不能交换到硬盘/ VmHWM: 18020 kB /文件内存映射和匿名内存映射的大小/ VmRSS: 18020 kB /应用程序正在使用的物理内存的大小，就是用ps命令的参数rss的值 (rss)/ VmData: 12240 kB /程序数据段的大小（所占虚拟内存的大小），存放初始化了的数据/ VmStk: 84 kB /进程在用户态的栈的大小/ VmExe: 576 kB /*程序所拥有的可执行虚拟内存的大小,代码段,不包括任务使用的库 */ VmLib: 21072 kB /被映像到任务的虚拟内存空间的库的大小/ VmPTE: 56 kB /该进程的所有页表的大小/ Threads: 1 /共享使用该信号描述符的任务的个数/ SigQ: 0/8183 /待处理信号的个数/目前最大可以处理的信号的个数/ SigPnd: 0000000000000000 /屏蔽位，存储了该线程的待处理信号/ ShdPnd: 0000000000000000 /屏蔽位，存储了该线程组的待处理信号/ SigBlk: 0000000000000000 /存放被阻塞的信号/ SigIgn: 0000000000001000 /存放被忽略的信号/ SigCgt: 0000000180000000 /存放被俘获到的信号/ CapInh: 0000000000000000 /能被当前进程执行的程序的继承的能力/ CapPrm: 0000000000000000 /进程能够使用的能力，可以包含CapEff中没有的能力，这些能力是被进程自己临时放弃的/ CapEff: 0000000000000000 /是CapPrm的一个子集，进程放弃没有必要的能力有利于提高安全性/ Cpus_allowed: 01 /可以执行该进程的CPU掩码集/ Mems_allowed: 1 /**/ voluntary_ctxt_switches: 1241 /进程主动切换的次数/ nonvoluntary_ctxt_switches: 717 /进程被动切换的次数/ </p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2015-05-13T00:00:00+00:00'>2015年5月13日</span>&nbsp;·&nbsp;<span>1 分钟</span>&nbsp;·&nbsp;<span>Alexander</span></footer>
+  <a class="entry-link" aria-label="post link to linux查看进程信息 /proc/:pid/status" href="https://www.reesun.xyz/writing/2015-05-13-proc-status.html"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Redis配置说明
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> Redis默认不是以守护进程的方式运行，可以通过该配置项修改，使用yes启用守护进程
+daemonize no 当Redis以守护进程方式运行时，Redis默认会把pid写入/var/run/redis.pid文件，可以通过pidfile指定
+pidfile /var/run/redis.pid 指定Redis监听端口，默认端口为6379，作者在自己的一篇博文中解释了为什么选用6379作为默认端口，因为6379在手机按键上MERZ对应的号码，而MERZ取自意大利歌女Alessia Merz的名字
+port 6379 绑定的主机地址
+bind 127.0.0.1 当 客户端闲置多长时间后关闭连接，如果指定为0，表示关闭该功能
+timeout 300 指定日志记录级别，Redis总共支持四个级别：debug、verbose、notice、warning，默认为verbose
+loglevel verbose 日志记录方式，默认为标准输出，如果配置Redis为守护进程方式运行，而这里又配置为日志记录方式为标准输出，则日志将会发送给/dev/null
+logfile stdout 设置数据库的数量，默认数据库为0，可以使用SELECT 命令在连接上指定数据库id
+databases 16 指定在多长时间内，有多少次更新操作，就将数据同步到数据文件，可以多个条件配合
+save &lt;seconds&gt; &lt;changes&gt; Redis默认配置文件中提供了三个条件：
+save 900 1 save 300 10
+save 60 10000
+分别表示900秒（15分钟）内有1个更改，300秒（5分钟）内有10个更改以及60秒内有10000个更改。
+指定存储至本地数据库时是否压缩数据，默认为yes，Redis采用LZF压缩，如果为了节省CPU时间，可以关闭该选项，但会导致数据库文件变的巨大
+rdbcompression yes 指定本地数据库文件名，默认值为dump.rdb
+dbfilename dump.rdb 指定本地数据库存放目录
+dir ./ 设置当本机为slav服务时，设置master服务的IP地址及端口，在Redis启动时，它会自动从master进行数据同步
+slaveof &lt;masterip&gt; &lt;masterport&gt; 当master服务设置了密码保护时，slav服务连接master的密码
+masterauth &lt;master-password&gt; 设置Redis连接密码，如果配置了连接密码，客户端在连接Redis时需要通过AUTH 命令提供密码，默认关闭
+requirepass foobared 设置同一时间最大客户端连接数，默认无限制，Redis可以同时打开的客户端连接数为Redis进程可以打开的最大文件描述符数，如果设置 maxclients 0，表示不作限制。当客户端连接数到达限制时，Redis会关闭新的连接并向客户端返回max number of clients reached错误信息
+maxclients 128 指定Redis最大内存限制，Redis在启动时会把数据加载到内存中，达到最大内存后，Redis会先尝试清除已到期或即将到期的Key，当此方法处理 后，仍然到达最大内存设置，将无法再进行写入操作，但仍然可以进行读取操作。Redis新的vm机制，会把Key存放内存，Value会存放在swap区
+maxmemory &lt;bytes&gt; 指定是否在每次更新操作后进行日志记录，Redis在默认情况下是异步的把数据写入磁盘，如果不开启，可能会在断电时导致一段时间内的数据丢失。因为 redis本身同步数据文件是按上面save条件来同步的，所以有的数据会在一段时间内只存在于内存中。默认为no
+appendonly no 指定更新日志文件名，默认为appendonly.aof
+appendfilename appendonly.aof 指定更新日志条件，共有3个可选值： no：表示等操作系统进行数据缓存同步到磁盘（快） always：表示每次更新操作后手动调用fsync()将数据写到磁盘（慢，安全） everysec：表示每秒同步一次（折衷，默认值）
+appendfsync everysec 指定是否启用虚拟内存机制，默认值为no，简单的介绍一下，VM机制将数据分页存放，由Redis将访问量较少的页即冷数据swap到磁盘上，访问多的页面由磁盘自动换出到内存中（在后面的文章我会仔细分析Redis的VM机制）
+vm-enabled no 虚拟内存文件路径，默认值为/tmp/redis.swap，不可多个Redis实例共享
+vm-swap-file /tmp/redis.swap 将所有大于vm-max-memory的数据存入虚拟内存,无论vm-max-memory设置多小,所有索引数据都是内存存储的(Redis的索引数据 就是keys),也就是说,当vm-max-memory设置为0的时候,其实是所有value都存在于磁盘。默认值为0
+vm-max-memory 0 Redis swap文件分成了很多的page，一个对象可以保存在多个page上面，但一个page上不能被多个对象共享，vm-page-size是要根据存储的 数据大小来设定的，作者建议如果存储很多小对象，page大小最好设置为32或者64bytes；如果存储很大大对象，则可以使用更大的page，如果不 确定，就使用默认值
+vm-page-size 32 设置swap文件中的page数量，由于页表（一种表示页面空闲或使用的bitmap）是在放在内存中的，，在磁盘上每8个pages将消耗1byte的内存。
+vm-pages 134217728 设置访问swap文件的线程数,最好不要超过机器的核数,如果设置为0,那么所有对swap文件的操作都是串行的，可能会造成比较长时间的延迟。默认值为4
+vm-max-threads 4 设置在向客户端应答时，是否把较小的包合并为一个包发送，默认为开启
+glueoutputbuf yes 指定在超过一定的数量或者最大的元素超过某一临界值时，采用一种特殊的哈希算法
+hash-max-zipmap-entries 64 hash-max-zipmap-value 512 指定是否激活重置哈希，默认为开启（后面在介绍Redis的哈希算法时具体介绍）
+activerehashing yes 指定包含其它的配置文件，可以在同一主机上多个Redis实例之间使用同一份配置文件，而同时各个实例又拥有自己的特定配置文件
+include /path/to/local.conf </p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2015-05-06T00:00:00+00:00'>2015年5月6日</span>&nbsp;·&nbsp;<span>1 分钟</span>&nbsp;·&nbsp;<span>Alexander</span></footer>
+  <a class="entry-link" aria-label="post link to Redis配置说明" href="https://www.reesun.xyz/writing/2015-05-06-redis.html"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Gradle基本使用
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>最近逐步的从 Maven 切换到 Gradle 上。抽时间补点文章吧。
+Gradle简介 Gradle 是一款基于Groovy语言、免费开源的构建工具，它既保持了 Maven 的优点，又通过使用 Groovy 定义的 DSL 克服了 Maven 中使用 XML 繁冗以及不灵活的缺点。
+Gradle 官方网站：http://gradle.org/
+安装 安装说明： 官方文档： 从官网直接下载编译好的版本，配置相应的路径即可。
+Mac brew 安装：命令如下
+$ brew install gradle Linux (待续)
+Windows (待续)
+检测是否安装成功 执行如下命令，查看当先gradle版本信息
+$ gradle -v 如果安装成功，将有如下信息
+------------------------------ Gradle 2.3 ------------------------------ Build time: 2015-02-16 05:09:33 UTC Build number: none Revision: 586be72bf6e3df1ee7676d1f2a3afd9157341274
+Groovy: 2.3.9 Ant: Apache Ant(TM) version 1.9.3 compiled on December 23 2013 JVM: 1.8.0_40 (Oracle Corporation 25.40-b25) OS: Mac OS X 10.10.2 x86_64
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2015-05-04T00:00:00+00:00'>2015年5月4日</span>&nbsp;·&nbsp;<span>2 分钟</span>&nbsp;·&nbsp;<span>Alexander</span></footer>
+  <a class="entry-link" aria-label="post link to Gradle基本使用" href="https://www.reesun.xyz/writing/2015-05-04-gradle.html"></a>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>© 2015–2026 Alexander</span> · 
+        <a href="https://beian.miit.gov.cn/">京ICP备18032089号-4</a> reesun视界随笔 · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
 </body>
+
 </html>
