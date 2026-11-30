@@ -2,60 +2,60 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>梦开始的地方</title>
-    <link>https://www.reesun.xyz/index.html</link>
+    <link>http://localhost:1313/index.html</link>
     <description>Recent content on 梦开始的地方</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
     <copyright>2015–2026 Alexander</copyright>
     <lastBuildDate>Wed, 16 Mar 2016 00:00:00 +0000</lastBuildDate>
-    <atom:link href="https://www.reesun.xyz/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>积极行动，解决问题</title>
-      <link>https://www.reesun.xyz/writing/2016-03-16-act.html</link>
+      <link>http://localhost:1313/writing/2016-03-16-act.html</link>
       <pubDate>Wed, 16 Mar 2016 00:00:00 +0000</pubDate>
-      <guid>https://www.reesun.xyz/writing/2016-03-16-act.html</guid>
+      <guid>http://localhost:1313/writing/2016-03-16-act.html</guid>
       <description>努力解决问题。</description>
     </item>
     <item>
       <title>Storm Tutorial 中文版</title>
-      <link>https://www.reesun.xyz/writing/2015-06-13-storm.html</link>
+      <link>http://localhost:1313/writing/2015-06-13-storm.html</link>
       <pubDate>Sat, 13 Jun 2015 00:00:00 +0000</pubDate>
-      <guid>https://www.reesun.xyz/writing/2015-06-13-storm.html</guid>
+      <guid>http://localhost:1313/writing/2015-06-13-storm.html</guid>
       <description>Storm 官方教程的简体中文译本，从建表、查询到引用关系。</description>
     </item>
     <item>
       <title>linux查看进程信息 /proc/:pid/status</title>
-      <link>https://www.reesun.xyz/writing/2015-05-13-proc-status.html</link>
+      <link>http://localhost:1313/writing/2015-05-13-proc-status.html</link>
       <pubDate>Wed, 13 May 2015 00:00:00 +0000</pubDate>
-      <guid>https://www.reesun.xyz/writing/2015-05-13-proc-status.html</guid>
+      <guid>http://localhost:1313/writing/2015-05-13-proc-status.html</guid>
       <description>用 /proc/&amp;lt;pid&amp;gt;/status 看进程状态、内存和信号。</description>
     </item>
     <item>
       <title>Redis配置说明</title>
-      <link>https://www.reesun.xyz/writing/2015-05-06-redis.html</link>
+      <link>http://localhost:1313/writing/2015-05-06-redis.html</link>
       <pubDate>Wed, 06 May 2015 00:00:00 +0000</pubDate>
-      <guid>https://www.reesun.xyz/writing/2015-05-06-redis.html</guid>
+      <guid>http://localhost:1313/writing/2015-05-06-redis.html</guid>
       <description>Redis 配置项说明：守护进程、持久化、主从和连接限制。</description>
     </item>
     <item>
       <title>Gradle基本使用</title>
-      <link>https://www.reesun.xyz/writing/2015-05-04-gradle.html</link>
+      <link>http://localhost:1313/writing/2015-05-04-gradle.html</link>
       <pubDate>Mon, 04 May 2015 00:00:00 +0000</pubDate>
-      <guid>https://www.reesun.xyz/writing/2015-05-04-gradle.html</guid>
+      <guid>http://localhost:1313/writing/2015-05-04-gradle.html</guid>
       <description>从 Maven 换到 Gradle 时补的一份使用笔记。</description>
     </item>
     <item>
       <title>读《当下的力量》</title>
-      <link>https://www.reesun.xyz/writing/2015-04-09-power-of-now.html</link>
+      <link>http://localhost:1313/writing/2015-04-09-power-of-now.html</link>
       <pubDate>Thu, 09 Apr 2015 12:00:00 +0800</pubDate>
-      <guid>https://www.reesun.xyz/writing/2015-04-09-power-of-now.html</guid>
+      <guid>http://localhost:1313/writing/2015-04-09-power-of-now.html</guid>
       <description>胡思乱想的时候，当前这一分钟就被放掉了。</description>
     </item>
     <item>
       <title>男人，应该学会孤独</title>
-      <link>https://www.reesun.xyz/writing/2015-04-09-solitude.html</link>
+      <link>http://localhost:1313/writing/2015-04-09-solitude.html</link>
       <pubDate>Thu, 09 Apr 2015 00:00:00 +0800</pubDate>
-      <guid>https://www.reesun.xyz/writing/2015-04-09-solitude.html</guid>
+      <guid>http://localhost:1313/writing/2015-04-09-solitude.html</guid>
       <description>孤独是一种方式，也是一种境界。</description>
     </item>
   </channel>
