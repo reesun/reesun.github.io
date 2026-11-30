@@ -53,24 +53,24 @@ copyright = "© 2015–2026 Alexander"
   disableScrollToTop = false
 
   [params.assets]
-    favicon = "/favicon.svg"
-    favicon16x16 = "/favicon.svg"
-    favicon32x32 = "/favicon.svg"
-    apple_touch_icon = "/favicon.svg"
-    safari_pinned_tab = "/favicon.svg"
+    favicon = "/favicon.svg?v=2"
+    favicon16x16 = "/favicon.svg?v=2"
+    favicon32x32 = "/favicon.svg?v=2"
+    apple_touch_icon = "/favicon.svg?v=2"
+    safari_pinned_tab = "/favicon.svg?v=2"
     disableHLJS = true
 
   [params.label]
     text = "Alexander"
-    icon = "/favicon.svg"
+    icon = "/favicon.svg?v=2"
     iconHeight = 28
 
   [params.homeInfoParams]
     Title = "梦开始的地方"
     Content = """
-大学时写过小内核，有些零散的记录。曾做过数据分析与推荐，目前在一家互联网公司，负责技术架构。
+大学时写过小内核，后来做过数据分析与推荐。现在在一家互联网公司，负责技术架构。
 
-个人拙见：互联网本质是，把信息放到网上，以适当形式组织起来并展现，方便需要的人士获取。要学的还有很多，技术是一方面，另一方面是行业知识。
+我把互联网看成一件具体的事：把信息放到该在的位置，组织清楚，呈现得当，让需要的人能够拿到。技术是一条线，行业知识是另一条。
 """
 
   [params.footer]
