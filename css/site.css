@@ -52,7 +52,7 @@ a { color: inherit; }
   letter-spacing: 0.14em;
   text-decoration: none;
 }
-.menu { display: flex; gap: 1.35rem; }
+.menu { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.35rem 1.2rem; }
 .menu a {
   text-decoration: none;
   font-size: 0.92rem;
@@ -243,8 +243,9 @@ a { color: inherit; }
 
 @media (max-width: 760px) {
   .page { padding: 0 18px 3.5rem; }
-  .site-header { align-items: center; }
-  .menu { gap: 0.9rem; }
+  .site-header { align-items: flex-start; flex-wrap: wrap; row-gap: 0.45rem; }
+  .menu { flex: 1 1 100%; justify-content: flex-end; gap: 0.35rem 0.7rem; }
+  .menu a { font-size: 0.86rem; }
   .mast { padding: 2.2rem 0 1.6rem; }
   .lede-grid { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.4rem; }
   .row {
