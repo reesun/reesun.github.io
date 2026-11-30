@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{- $pages := sort .Site.RegularPages "Date" "desc" -}}
+{{- $years := slice -}}
+{{- range $pages -}}
+  {{- $years = $years | append (printf "%d" .Date.Year) -}}
+{{- end -}}
+{{- $years = uniq $years | sort -}}
+<section class="page-head">
+  <p class="kicker">{{ index $years 0 }}–{{ index $years (sub (len $years) 1) }}</p>
+  <h1>写作</h1>
+  <p>技术、阅读、管理和随笔，按当时的文字留着。</p>
+</section>
+{{ partial "index-list.html" $pages }}
+{{ end }}

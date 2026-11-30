@@ -1,0 +1,13 @@
+{{ define "main" }}
+<article class="article">
+  <p class="meta"><a href="{{ strings.TrimSuffix "index.html" .Parent.RelPermalink }}">{{ .Params.category }}</a> · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></p>
+  <h1>{{ .Title }}</h1>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  {{- if lt .Date.Year 2017 }}
+  <p class="colophon">写于 {{ .Date.Format "2006.01.02" }}，按当时的记录保留。</p>
+  {{- end }}
+  <p class="back"><a href="{{ strings.TrimSuffix "index.html" .Parent.RelPermalink }}">返回{{ .Params.category }}</a></p>
+</article>
+{{ end }}

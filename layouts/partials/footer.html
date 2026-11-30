@@ -1,0 +1,14 @@
+<footer class="site-footer">
+  {{- if .IsHome }}
+  <div>
+    <span>© 2015–2026 Alexander</span>
+    <p class="beian">
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备18032089号-4</a>
+      <span>reesun视界随笔</span>
+    </p>
+  </div>
+  {{- else }}
+  <span>© 2015–2026 Alexander</span>
+  {{- end }}
+  <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
+</footer>

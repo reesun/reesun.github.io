@@ -2,38 +2,34 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>linux查看进程信息 /proc/:pid/status · 梦开始的地方</title>
-  <meta name="description" content="用 /proc/&amp;lt;pid&amp;gt;/status 看进程状态、内存和信号。">
-  <link rel="canonical" href="https://www.reesun.xyz/writing/2015-05-13-proc-status.html">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="alternate" type="application/rss+xml" title="梦开始的地方" href="/rss.xml">
-  <meta property="og:title" content="linux查看进程信息 /proc/:pid/status · 梦开始的地方">
-  <meta property="og:description" content="用 /proc/&amp;lt;pid&amp;gt;/status 看进程状态、内存和信号。">
-  <meta property="og:url" content="https://www.reesun.xyz/writing/2015-05-13-proc-status.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="梦开始的地方">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="stylesheet" href="/css/site.css?v=7">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>linux查看进程信息 /proc/:pid/status · 梦开始的地方</title>
+<meta name="description" content="用 /proc/&lt;pid&gt;/status 看进程状态、内存和信号。">
+<link rel="canonical" href="https://www.reesun.xyz/writing/2015-05-13-proc-status.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="梦开始的地方" href="/rss.xml">
+<meta property="og:title" content="linux查看进程信息 /proc/:pid/status · 梦开始的地方">
+<meta property="og:description" content="用 /proc/&lt;pid&gt;/status 看进程状态、内存和信号。">
+<meta property="og:url" content="https://www.reesun.xyz/writing/2015-05-13-proc-status.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="梦开始的地方">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="/css/site.css?v=7">
+
 </head>
 <body>
   <div class="page">
-<header class="site-header">
-    <a class="wordmark" href="/">Alexander</a>
-    <nav class="menu">
-      <a href="/">首页</a>
-      <a href="/tech/" aria-current="page">技术</a>
-      <a href="/manage/">管理</a>
-      <a href="/essay/">随笔</a>
-      <a href="/reading/">阅读</a>
-      <a href="https://github.com/reesun">GitHub</a>
-    </nav>
-  </header>
-  <article class="article">
-    <p class="meta"><a href="/tech/">技术</a> · <time datetime="2015-05-13">2015.05.13</time></p>
-    <h1>linux查看进程信息 /proc/:pid/status</h1>
-    <div class="prose">
-<p>linux中可以通过<code>/proc/&lt;pid&gt;/staus</code>查看进程的相关信息。包括内存使用等情况</p>
+    <header class="site-header">
+  <a class="wordmark" href="/">Alexander</a>
+  <nav class="menu"><a href="/">首页</a><a href="/tech/" aria-current="page">技术</a><a href="/manage/">管理</a><a href="/essay/">随笔</a><a href="/reading/">阅读</a><a href="https://github.com/reesun">GitHub</a></nav>
+</header>
+
+    
+<article class="article">
+  <p class="meta"><a href="/tech/">技术</a> · <time datetime="2015-05-13">2015.05.13</time></p>
+  <h1>linux查看进程信息 /proc/:pid/status</h1>
+  <div class="prose">
+    <p>linux中可以通过<code>/proc/&lt;pid&gt;/staus</code>查看进程的相关信息。包括内存使用等情况</p>
 <pre><code>$ cat /proc/9744/status</code></pre>
 <ul>
 <li>Name: gedit /<em>进程的程序名</em>/</li>
@@ -71,14 +67,16 @@
 <li>voluntary_ctxt_switches: 1241 /<em>进程主动切换的次数</em>/</li>
 <li>nonvoluntary_ctxt_switches: 717 /<em>进程被动切换的次数</em>/</li>
 </ul>
-    </div>
-    <p class="colophon">写于 2015.05.13，按当时的记录保留。</p>
-    <p class="back"><a href="/tech/">返回技术</a></p>
-  </article>
-  <footer class="site-footer">
-    <span>© 2015–2026 Alexander</span>
-    <a href="mailto:huang@reesun.xyz">huang@reesun.xyz</a>
-  </footer>
+
+  </div>
+  <p class="colophon">写于 2015.05.13，按当时的记录保留。</p>
+  <p class="back"><a href="/tech/">返回技术</a></p>
+</article>
+
+    <footer class="site-footer">
+  <span>© 2015–2026 Alexander</span>
+  <a href="mailto:huang@reesun.xyz">huang@reesun.xyz</a>
+</footer>
 
   </div>
 </body>

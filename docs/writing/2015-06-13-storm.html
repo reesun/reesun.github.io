@@ -2,38 +2,34 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Storm Tutorial 中文版 · 梦开始的地方</title>
-  <meta name="description" content="Storm 官方教程的简体中文译本，从建表、查询到引用关系。">
-  <link rel="canonical" href="https://www.reesun.xyz/writing/2015-06-13-storm.html">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="alternate" type="application/rss+xml" title="梦开始的地方" href="/rss.xml">
-  <meta property="og:title" content="Storm Tutorial 中文版 · 梦开始的地方">
-  <meta property="og:description" content="Storm 官方教程的简体中文译本，从建表、查询到引用关系。">
-  <meta property="og:url" content="https://www.reesun.xyz/writing/2015-06-13-storm.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="梦开始的地方">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="stylesheet" href="/css/site.css?v=7">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storm Tutorial 中文版 · 梦开始的地方</title>
+<meta name="description" content="Storm 官方教程的简体中文译本，从建表、查询到引用关系。">
+<link rel="canonical" href="https://www.reesun.xyz/writing/2015-06-13-storm.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="梦开始的地方" href="/rss.xml">
+<meta property="og:title" content="Storm Tutorial 中文版 · 梦开始的地方">
+<meta property="og:description" content="Storm 官方教程的简体中文译本，从建表、查询到引用关系。">
+<meta property="og:url" content="https://www.reesun.xyz/writing/2015-06-13-storm.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="梦开始的地方">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="/css/site.css?v=7">
+
 </head>
 <body>
   <div class="page">
-<header class="site-header">
-    <a class="wordmark" href="/">Alexander</a>
-    <nav class="menu">
-      <a href="/">首页</a>
-      <a href="/tech/" aria-current="page">技术</a>
-      <a href="/manage/">管理</a>
-      <a href="/essay/">随笔</a>
-      <a href="/reading/">阅读</a>
-      <a href="https://github.com/reesun">GitHub</a>
-    </nav>
-  </header>
-  <article class="article">
-    <p class="meta"><a href="/tech/">技术</a> · <time datetime="2015-06-13">2015.06.13</time></p>
-    <h1>Storm Tutorial 中文版</h1>
-    <div class="prose">
-<p><a href="https://storm.canonical.com">Storm</a> 是一个 Python ORM 库，本文是 <a href="https://storm.canonical.com/Tutorial">Storm 官方教程</a> 的简体中文翻译版。</p>
+    <header class="site-header">
+  <a class="wordmark" href="/">Alexander</a>
+  <nav class="menu"><a href="/">首页</a><a href="/tech/" aria-current="page">技术</a><a href="/manage/">管理</a><a href="/essay/">随笔</a><a href="/reading/">阅读</a><a href="https://github.com/reesun">GitHub</a></nav>
+</header>
+
+    
+<article class="article">
+  <p class="meta"><a href="/tech/">技术</a> · <time datetime="2015-06-13">2015.06.13</time></p>
+  <h1>Storm Tutorial 中文版</h1>
+  <div class="prose">
+    <p><a href="https://storm.canonical.com">Storm</a> 是一个 Python ORM 库，本文是 <a href="https://storm.canonical.com/Tutorial">Storm 官方教程</a> 的简体中文翻译版。</p>
 <p>项目 Github 库： <a href="https://github.com/huangz1990/storm_orm_tutorial_cn">https://github.com/huangz1990/storm_orm_tutorial_cn</a> 。</p>
 <h2>跑起来再说！</h2>
 <p>这份 Storm 教程包含在源代码 <code>tests/tutorial.txt</code> 当中，因此它会被测试并保持更新。</p>
@@ -75,23 +71,20 @@ sudo apt-get install python-storm</code></pre>
 <p>到目前为止，这个对象都还没有连接到数据库。现在，让我们将它加入到前面创建的仓库当中。</p>
 <pre><code>&gt;&gt;&gt; store.add(joe)
 &lt;Person object at 0x...&gt;
-
-&gt;&gt;&gt; print &quot;%r, %r&quot; % (joe.id, joe.name)
-None, u&#x27;Joe Johnes&#x27;</code></pre>
+<p>&gt;&gt;&gt; print &quot;%r, %r&quot; % (joe.id, joe.name)
+None, u'Joe Johnes'</code></pre></p>
 <p>请注意，这个对象并没有任何改变，即便是被加入到仓库之后 —— 这是因为它还没有刷新呢。</p>
 <h2>对象的仓库</h2>
 <p>一旦对象被加入到仓库，或从仓库中被检索，它和仓库的关系就明了了。我们也可以很容易地验证对象绑定到了哪一个仓库。</p>
 <pre><code>&gt;&gt;&gt; Store.of(joe) is store
 True
-
-&gt;&gt;&gt; Store.of(Person()) is None
-True</code></pre>
+<p>&gt;&gt;&gt; Store.of(Person()) is None
+True</code></pre></p>
 <h2>对象的查找</h2>
 <p>现在，如果我们向仓库查询名为 Joe Johnes 的人，会发生什么事？</p>
 <pre><code>&gt;&gt;&gt; person = store.find(Person, Person.name == u&quot;Joe Johnes&quot;).one()
-
-&gt;&gt;&gt; print &quot;%r, %r&quot; % (person.id, person.name)
-1, u&#x27;Joe Johnes&#x27;</code></pre>
+<p>&gt;&gt;&gt; print &quot;%r, %r&quot; % (person.id, person.name)
+1, u'Joe Johnes'</code></pre></p>
 <p>Joe Johnes 已经被仓库记录了！是的，就正如你所期待的一样。</p>
 <p>我们还可以通过主键(primary key)来检索对象。</p>
 <pre><code>&gt;&gt;&gt; store.get(Person, 1).name
@@ -158,9 +151,8 @@ True</code></pre>
 ...               &quot;(id INTEGER PRIMARY KEY, name VARCHAR)&quot;, noresult=True)</code></pre>
 <p>然后，创建一个新公司：</p>
 <pre><code>&gt;&gt;&gt; circus = Company(u&quot;Circus Inc.&quot;)
-
-&gt;&gt;&gt; print &quot;%r, %r&quot; % (circus.id, circus.name)
-None, u&#x27;Circus Inc.&#x27;</code></pre>
+<p>&gt;&gt;&gt; print &quot;%r, %r&quot; % (circus.id, circus.name)
+None, u'Circus Inc.'</code></pre></p>
 <p>因为我们还没刷新，所以 <code>id</code> 仍然是未定义的。事实上，我们甚至还没有把新创建的公司加入到仓库中。我们稍候再来做这事。</p>
 <h2>引用和继承</h2>
 <p>现在，我们希望指派一些雇员到我们的公司。与其重定义 <code>Person</code> 类，我们不如让其维持原状，因为它足够一般，我们创建一个它的子类作为雇员类，其中雇员类还有一个新加入的字段：公司的 <code>id</code> 。</p>
@@ -215,22 +207,20 @@ True</code></pre>
 <p>仅次而已，我们已经可以查看哪些员工在给定的公司工作。</p>
 <pre><code>&gt;&gt;&gt; sweets.employees.count()
 1
-
-&gt;&gt;&gt; for employee in sweets.employees:
-...     print &quot;%r, %r&quot; % (employee.id, employee.name)
-...     print employee is ben
-...
-1, u&#x27;Ben Bill&#x27;
-True</code></pre>
+<p>&gt;&gt;&gt; for employee in sweets.employees:
+&hellip;     print &quot;%r, %r&quot; % (employee.id, employee.name)
+&hellip;     print employee is ben
+&hellip;
+1, u'Ben Bill'
+True</code></pre></p>
 <p>让我们创建另一名雇员，并将他加入到公司当中：</p>
 <pre><code>&gt;&gt;&gt; mike = store.add(Employee(u&quot;Mike Mayer&quot;))
 &gt;&gt;&gt; sweets.employees.add(mike)</code></pre>
 <p>毋庸置疑，Mike 现在已经是公司的职员了，这一情况也应该被反映在其他地方。</p>
 <pre><code>&gt;&gt;&gt; mike.company_id
 2
-
-&gt;&gt;&gt; mike.company is sweets
-True</code></pre>
+<p>&gt;&gt;&gt; mike.company is sweets
+True</code></pre></p>
 <h2>多对多引用集合以及组合键(composed keys)</h2>
 <p>我们还打算在模型中表示会计师。公司都有会计师，但会计师通常可以为多间公司服务，因此我们用多对多关系来表示它们。</p>
 <p>让我们创建简单的类，用来表示会计师及其关系。</p>
@@ -238,12 +228,11 @@ True</code></pre>
 ...     __storm_table__ = &quot;accountant&quot;
 ...     def __init__(self, name):
 ...         self.name = name
-
-&gt;&gt;&gt; class CompanyAccountant(object):
-...     __storm_table__ = &quot;company_accountant&quot;
-...     __storm_primary__ = &quot;company_id&quot;, &quot;accountant_id&quot;
-...     company_id = Int()
-...     accountant_id = Int()</code></pre>
+<p>&gt;&gt;&gt; class CompanyAccountant(object):
+&hellip;     <strong>storm_table</strong> = &quot;company_accountant&quot;
+&hellip;     <strong>storm_primary</strong> = &quot;company_id&quot;, &quot;accountant_id&quot;
+&hellip;     company_id = Int()
+&hellip;     accountant_id = Int()</code></pre></p>
 <p>嘿，我们刚刚定义了带组合键的类！</p>
 <p>现在，让我们使用它在 <code>Company</code> 类中定义多对多关系。再一次，我们将新属性塞进已有的对象当中。在编写类的时候定义这些属性也很简单。稍候我们会看到如何用别的方法做这事。</p>
 <pre><code>&gt;&gt;&gt; Company.accountants = ReferenceSet(Company.id,
@@ -255,26 +244,22 @@ True</code></pre>
 <pre><code>&gt;&gt;&gt; store.execute(&quot;CREATE TABLE accountant &quot;
 ...               &quot;(id INTEGER PRIMARY KEY, name VARCHAR)&quot;, noresult=True)
 ...
-
-&gt;&gt;&gt; store.execute(&quot;CREATE TABLE company_accountant &quot;
-...               &quot;(company_id INTEGER, accountant_id INTEGER,&quot;
-...               &quot; PRIMARY KEY (company_id, accountant_id))&quot;, noresult=True)</code></pre>
+<p>&gt;&gt;&gt; store.execute(&quot;CREATE TABLE company_accountant &quot;
+&hellip;               &quot;(company_id INTEGER, accountant_id INTEGER,&quot;
+&hellip;               &quot; PRIMARY KEY (company_id, accountant_id))&quot;, noresult=True)</code></pre></p>
 <p>我们将一对会计夫妇登记到两个公司。</p>
 <pre><code>&gt;&gt;&gt; karl = Accountant(u&quot;Karl Kent&quot;)
 &gt;&gt;&gt; frank = Accountant(u&quot;Frank Fourt&quot;)
-
-&gt;&gt;&gt; sweets.accountants.add(karl)
-&gt;&gt;&gt; sweets.accountants.add(frank)
-
-&gt;&gt;&gt; circus.accountants.add(frank)
-&gt;&gt;&gt;</code></pre>
+<p>&gt;&gt;&gt; sweets.accountants.add(karl)
+&gt;&gt;&gt; sweets.accountants.add(frank)</p>
+<p>&gt;&gt;&gt; circus.accountants.add(frank)
+&gt;&gt;&gt;</code></pre></p>
 <p>大功告成！真的！请注意，我们甚至不必将它们添加到仓库，当它们链接到其他已经在仓库内的对象时，这已经被隐式地执行了，我们也无须宣告对象间的关系，因为那已经在引用对象集合中明晰了。</p>
 <p>现在，让我们来验证一下。</p>
 <pre><code>&gt;&gt;&gt; sweets.accountants.count()
 2
-
-&gt;&gt;&gt; circus.accountants.count()
-1</code></pre>
+<p>&gt;&gt;&gt; circus.accountants.count()
+1</code></pre></p>
 <p>我们还没有显式地使用过 <code>CompanyAccountant</code> 对象，假如你好奇的话，也可以验证一下它。</p>
 <pre><code>&gt;&gt;&gt; store.get(CompanyAccountant, (sweets.id, frank.id))
 &lt;CompanyAccountant object at 0x...&gt;&gt; </code></pre>
@@ -284,12 +269,10 @@ True</code></pre>
 ...                                     CompanyAccountant.accountant_id,
 ...                                     CompanyAccountant.company_id,
 ...                                     Company.id)
-
-&gt;&gt;&gt; [company.name for company in frank.companies]
-[u&#x27;Circus Inc.&#x27;, u&#x27;Sweets Inc.&#x27;]
-
-&gt;&gt;&gt; [company.name for company in karl.companies]
-[u&#x27;Sweets Inc.&#x27;]</code></pre>
+<p>&gt;&gt;&gt; [company.name for company in frank.companies]
+[u'Circus Inc.', u'Sweets Inc.']</p>
+<p>&gt;&gt;&gt; [company.name for company in karl.companies]
+[u'Sweets Inc.']</code></pre></p>
 <h2>联接(Joins)</h2>
 <p>既然已经有了一些不错的数据，让我们尝试做一些有趣的查询(queries)玩玩看。</p>
 <p>先来检查看看哪些公司至少有一名叫 Ben 的员工。我们至少有两种方法可以做到这一点。</p>
@@ -298,53 +281,44 @@ True</code></pre>
 ...                     Employee.company_id == Company.id,
 ...                     Employee.name.like(u&quot;Ben %&quot;))
 ...
-
-&gt;&gt;&gt; [company.name for company in result]
-[u&#x27;Sweets Inc.&#x27;]</code></pre>
+<p>&gt;&gt;&gt; [company.name for company in result]
+[u'Sweets Inc.']</code></pre></p>
 <p>然后，我们也可以做一个显式联接。这是 Storm 查询当中，映射复杂 SQL 联接的有趣之处。</p>
 <pre><code>&gt;&gt;&gt; origin = [Company, Join(Employee, Employee.company_id == Company.id)]
 &gt;&gt;&gt; result = store.using(*origin).find(Company, Employee.name.like(u&quot;Ben %&quot;))
-
-&gt;&gt;&gt; [company.name for company in result]
-[u&#x27;Sweets Inc.&#x27;]</code></pre>
+<p>&gt;&gt;&gt; [company.name for company in result]
+[u'Sweets Inc.']</code></pre></p>
 <p>如果我们已经定义过公司，并且想知道公司内哪个员工名叫 Ben ，这再容易不过了。</p>
 <pre><code>&gt;&gt;&gt; result = sweets.employees.find(Employee.name.like(u&quot;Ben %&quot;))
-
-&gt;&gt;&gt; [employee.name for employee in result]
-[u&#x27;Ben Bill&#x27;]</code></pre>
+<p>&gt;&gt;&gt; [employee.name for employee in result]
+[u'Ben Bill']</code></pre></p>
 <h2>子查询</h2>
 <p>假设我们想找出所有不属于公司的会计，可以使用子查询。</p>
 <pre><code>&gt;&gt;&gt; laura = Accountant(u&quot;Laura Montgomery&quot;)
 &gt;&gt;&gt; store.add(laura)
 &lt;Accountant ...&gt;
-
-&gt;&gt;&gt; subselect = Select(CompanyAccountant.accountant_id, distinct=True)
+<p>&gt;&gt;&gt; subselect = Select(CompanyAccountant.accountant_id, distinct=True)
 &gt;&gt;&gt; result = store.find(Accountant, Not(Accountant.id.is_in(subselect)))
 &gt;&gt;&gt; result.one() is laura
-True</code></pre>
+True</code></pre></p>
 <h2>排序以及限制(limiting)结果</h2>
 <p>排序和限制结果通常是这样那样工具的最简单而又最迫切的功能，所以我们希望它们能够既简单又易用，这是当然的了。</p>
 <p>一行代码胜过千言万语，这里有几个例子，说明它是如何工作的：</p>
 <pre><code>&gt;&gt;&gt; garry = store.add(Employee(u&quot;Garry Glare&quot;))
-
-&gt;&gt;&gt; result = store.find(Employee)
-
-&gt;&gt;&gt; [employee.name for employee in result.order_by(Employee.name)]
-[u&#x27;Ben Bill&#x27;, u&#x27;Garry Glare&#x27;, u&#x27;Mike Mayer&#x27;]
-
-&gt;&gt;&gt; [employee.name for employee in result.order_by(Desc(Employee.name))]
-[u&#x27;Mike Mayer&#x27;, u&#x27;Garry Glare&#x27;, u&#x27;Ben Bill&#x27;]
-
-&gt;&gt;&gt; [employee.name for employee in result.order_by(Employee.name)[:2]]
-[u&#x27;Ben Bill&#x27;, u&#x27;Garry Glare&#x27;]</code></pre>
+<p>&gt;&gt;&gt; result = store.find(Employee)</p>
+<p>&gt;&gt;&gt; [employee.name for employee in result.order_by(Employee.name)]
+[u'Ben Bill', u'Garry Glare', u'Mike Mayer']</p>
+<p>&gt;&gt;&gt; [employee.name for employee in result.order_by(Desc(Employee.name))]
+[u'Mike Mayer', u'Garry Glare', u'Ben Bill']</p>
+<p>&gt;&gt;&gt; [employee.name for employee in result.order_by(Employee.name)[:2]]
+[u'Ben Bill', u'Garry Glare']</code></pre></p>
 <h2>多类型查询</h2>
 <p>有时候，用一个查询检索多于一个对象也是蛮有趣的。想象一下，例如除了想知道哪个公司有名叫 Ben 的员工外，我们也想知道这名员工到底是何许人也。这可以用类似如下的查询来完成：</p>
 <pre><code>&gt;&gt;&gt; result = store.find((Company, Employee),
 ...                     Employee.company_id == Company.id,
 ...                     Employee.name.like(u&quot;Ben %&quot;))
-
-&gt;&gt;&gt; [(company.name, employee.name) for company, employee in result]
-[(u&#x27;Sweets Inc.&#x27;, u&#x27;Ben Bill&#x27;)]</code></pre>
+<p>&gt;&gt;&gt; [(company.name, employee.name) for company, employee in result]
+[(u'Sweets Inc.', u'Ben Bill')]</code></pre></p>
 <h2>Storm 基类</h2>
 <p>到目前为止，我们已经用类和类的属性定义好了引用关系及引用集合。这一做法有一定优势，比如更易于调试，但也有一定缺点，比如因为类需要在本地范围(local scope)内被表示(be present)，可能会导致循环引用(circular import)情况。</p>
 <p>为了避免那样的状况，Storm 支持使用字符串化的方式，为类和属性名字(names)定义引用关系。这样做的唯一不便是，所有相关的类都必须继承 Storm 类。</p>
@@ -355,29 +329,24 @@ True</code></pre>
 ...     name = Unicode()
 ...     currency_id = Int()
 ...     currency = Reference(currency_id, &quot;Currency.id&quot;)
-
-&gt;&gt;&gt; class Currency(Storm):
-...     __storm_table__ = &quot;currency&quot;
-...     id = Int(primary=True)
-...     symbol = Unicode()
-
-&gt;&gt;&gt; store.execute(&quot;CREATE TABLE country &quot;
-...               &quot;(id INTEGER PRIMARY KEY, name VARCHAR, currency_id INTEGER)&quot;,
-...               noresult=True)
-
-&gt;&gt;&gt; store.execute(&quot;CREATE TABLE currency &quot;
-...               &quot;(id INTEGER PRIMARY KEY, symbol VARCHAR)&quot;, noresult=True)</code></pre>
+<p>&gt;&gt;&gt; class Currency(Storm):
+&hellip;     <strong>storm_table</strong> = &quot;currency&quot;
+&hellip;     id = Int(primary=True)
+&hellip;     symbol = Unicode()</p>
+<p>&gt;&gt;&gt; store.execute(&quot;CREATE TABLE country &quot;
+&hellip;               &quot;(id INTEGER PRIMARY KEY, name VARCHAR, currency_id INTEGER)&quot;,
+&hellip;               noresult=True)</p>
+<p>&gt;&gt;&gt; store.execute(&quot;CREATE TABLE currency &quot;
+&hellip;               &quot;(id INTEGER PRIMARY KEY, symbol VARCHAR)&quot;, noresult=True)</code></pre></p>
 <p>现在，让我们看看它是否工作：</p>
 <pre><code>&gt;&gt;&gt; real = store.add(Currency())
 &gt;&gt;&gt; real.id = 1
 &gt;&gt;&gt; real.symbol = u&quot;BRL&quot;
-
-&gt;&gt;&gt; brazil = store.add(Country())
+<p>&gt;&gt;&gt; brazil = store.add(Country())
 &gt;&gt;&gt; brazil.name = u&quot;Brazil&quot;
-&gt;&gt;&gt; brazil.currency_id = 1
-
-&gt;&gt;&gt; brazil.currency.symbol
-u&#x27;BRL&#x27;</code></pre>
+&gt;&gt;&gt; brazil.currency_id = 1</p>
+<p>&gt;&gt;&gt; brazil.currency.symbol
+u'BRL'</code></pre></p>
 <h2>载入钩子</h2>
 <p>Storm 允许类定义几个不同的钩子，当某些事情发生时，它们就会采取行动。这里就有一个有趣的钩子： <code>__storm_loaded__</code> 。</p>
 <p>让我们定义 <code>Person</code> 的一个临时的子类，然后来测试一下它。</p>
@@ -388,19 +357,15 @@ u&#x27;BRL&#x27;</code></pre>
 ...
 ...     def __storm_loaded__(self):
 ...         print &quot;Loaded %s&quot; % self.name
-
-&gt;&gt;&gt; earl = store.add(PersonWithHook(u&quot;Earl Easton&quot;))
-Creating Earl Easton
-
-&gt;&gt;&gt; earl = store.find(PersonWithHook, name=u&quot;Earl Easton&quot;).one()
-
-&gt;&gt;&gt; store.invalidate(earl)
+<p>&gt;&gt;&gt; earl = store.add(PersonWithHook(u&quot;Earl Easton&quot;))
+Creating Earl Easton</p>
+<p>&gt;&gt;&gt; earl = store.find(PersonWithHook, name=u&quot;Earl Easton&quot;).one()</p>
+<p>&gt;&gt;&gt; store.invalidate(earl)
 &gt;&gt;&gt; del earl
 &gt;&gt;&gt; import gc
-&gt;&gt;&gt; collected = gc.collect()
-
-&gt;&gt;&gt; earl = store.find(PersonWithHook, name=u&quot;Earl Easton&quot;).one()
-Loaded Earl Easton</code></pre>
+&gt;&gt;&gt; collected = gc.collect()</p>
+<p>&gt;&gt;&gt; earl = store.find(PersonWithHook, name=u&quot;Earl Easton&quot;).one()
+Loaded Earl Easton</code></pre></p>
 <p>请注意，在第一次查找(find)的时候，没有返回结果，因为当时对象还只存在于内存和缓存中。然后，我们从 Storm 缓存中无效化(invalidated)对象，并触发垃圾回收以确保对象不在内存当中。在此之后，对象必须通过数据库被再次检索，钩子(不是构造函数！)也因此被调用。</p>
 <h2>执行表达式</h2>
 <p>Storm 还提供了一种非数据库式(database-agnostic way)的方式来执行表达式，以备不时之需。 例如：</p>
@@ -411,24 +376,21 @@ Loaded Earl Easton</code></pre>
 <h2>自动重载(reloading)值</h2>
 <p>Storm 提供了一些在它控制之下的特殊值，可以将它们赋给属性。其中一个特殊值就是 <code>AutoReload</code> 。启用它后，每次接触(touched)数据库，对象的值都将被自动重载。这对主键可能有用，就如下面的例子所示。</p>
 <pre><code>&gt;&gt;&gt; from storm.locals import AutoReload
-
-&gt;&gt;&gt; ruy = store.add(Person())
+<p>&gt;&gt;&gt; ruy = store.add(Person())
 &gt;&gt;&gt; ruy.name = u&quot;Ruy&quot;
 &gt;&gt;&gt; print ruy.id
-None
-
-&gt;&gt;&gt; ruy.id = AutoReload
+None</p>
+<p>&gt;&gt;&gt; ruy.id = AutoReload
 &gt;&gt;&gt; print ruy.id
-4</code></pre>
+4</code></pre></p>
 <p>当有需要时，可以将属性的默认值设为 <code>AutoReload</code> ，让对象实行自动刷新。</p>
 <h2>表达式的值</h2>
 <p>可以赋给属性的除了自动重载之外，还有“惰性表达式”。这种表达式只在属性被访问、或者当对象被刷新到数据库(插入/更新)时，才会被刷新到数据库。</p>
 <p>例如：</p>
 <pre><code>from storm.locals import SQL
-
-&gt;&gt;&gt; ruy.name = SQL(&quot;(SELECT name || ? FROM person WHERE id=4)&quot;, (&quot; Ritcher&quot;,))
+<p>&gt;&gt;&gt; ruy.name = SQL(&quot;(SELECT name || ? FROM person WHERE id=4)&quot;, (&quot; Ritcher&quot;,))
 &gt;&gt;&gt; ruy.name
-u&#x27;Ruy Ritcher&#x27;</code></pre>
+u'Ruy Ritcher'</code></pre></p>
 <p>请注意，这只是一个关于“可以做什么”的例子，并不是说非要这样写 SQL 语句不可。你可以用 Storm 提供的基于类的 SQL 表达式，把惰性表达式忘到九霄云外。</p>
 <h2>别名(aliase)</h2>
 <p>现在，我们想要找出所有在同一家公司工作的人——我不知道到底是谁想这么干，但这是一个使用别名的好机会。</p>
@@ -440,38 +402,37 @@ u&#x27;Ruy Ritcher&#x27;</code></pre>
 <pre><code>&gt;&gt;&gt; result = store.find((Employee, AnotherEmployee),
 ...                     Employee.company_id == AnotherEmployee.company_id,
 ...                     Employee.id &gt; AnotherEmployee.id)
-
-&gt;&gt;&gt; for employee1, employee2 in result:
-...     print (employee1.name, employee2.name)
-(u&#x27;Mike Mayer&#x27;, u&#x27;Ben Bill&#x27;)</code></pre>
+<p>&gt;&gt;&gt; for employee1, employee2 in result:
+&hellip;     print (employee1.name, employee2.name)
+(u'Mike Mayer', u'Ben Bill')</code></pre></p>
 <p>哇！ Mike 和 Ben 为同一家公司工作！</p>
 <p>(考考你：为什么上面的查询里要使用大于号？)</p>
 <h2>调试</h2>
 <p>某些时候，你需查看 Storm 正在执行的语句。一个建立在 Storm 跟踪系统之上的调试跟踪器可以用来查看引擎盖下到底发生了什么事。跟踪器是一个对象，当有趣的事情发生——比如当 Storm 执行一个语句时，它会收到通知。提供了一个函数来开启和关闭语句跟踪语句。语句默认记录在 <code>sys.stderr</code> 之下，也可以自己指定一个流。</p>
 <pre><code>&gt;&gt;&gt; import sys
 &gt;&gt;&gt; from storm.tracer import debug
-
-&gt;&gt;&gt; debug(True, stream=sys.stdout)
+<p>&gt;&gt;&gt; debug(True, stream=sys.stdout)
 &gt;&gt;&gt; result = store.find((Employee, AnotherEmployee),
-...                     Employee.company_id == AnotherEmployee.company_id,
-...                     Employee.id &gt; AnotherEmployee.id)
+&hellip;                     Employee.company_id == AnotherEmployee.company_id,
+&hellip;                     Employee.id &gt; AnotherEmployee.id)
 &gt;&gt;&gt; list(result)
-EXECUTE: &#x27;SELECT employee.company_id, employee.id, employee.name, &quot;...&quot;.company_id, &quot;...&quot;.id, &quot;...&quot;.name FROM employee, employee AS &quot;...&quot; WHERE employee.company_id = &quot;...&quot;.company_id AND employee.id &gt; &quot;...&quot;.id&#x27;, ()
-[(&lt;Employee object at ...&gt;, &lt;Employee object at ...&gt;)]
-
-&gt;&gt;&gt; debug(False)
+EXECUTE: 'SELECT employee.company_id, employee.id, employee.name, &quot;&hellip;&quot;.company_id, &quot;&hellip;&quot;.id, &quot;&hellip;&quot;.name FROM employee, employee AS &quot;&hellip;&quot; WHERE employee.company_id = &quot;&hellip;&quot;.company_id AND employee.id &gt; &quot;&hellip;&quot;.id', ()
+[(&lt;Employee object at &hellip;&gt;, &lt;Employee object at &hellip;&gt;)]</p>
+<p>&gt;&gt;&gt; debug(False)
 &gt;&gt;&gt; list(result)
-[(&lt;Employee object at ...&gt;, &lt;Employee object at ...&gt;)]</code></pre>
+[(&lt;Employee object at &hellip;&gt;, &lt;Employee object at &hellip;&gt;)]</code></pre></p>
 <h2>更多！</h2>
 <p>关于 Storm 还有很多值得谈谈。这个教程只提供了一些入门概念。如果你的问题在别的地方找不到答案，欢迎你到邮件列表里发问。</p>
-    </div>
-    <p class="colophon">写于 2015.06.13，按当时的记录保留。</p>
-    <p class="back"><a href="/tech/">返回技术</a></p>
-  </article>
-  <footer class="site-footer">
-    <span>© 2015–2026 Alexander</span>
-    <a href="mailto:huang@reesun.xyz">huang@reesun.xyz</a>
-  </footer>
+
+  </div>
+  <p class="colophon">写于 2015.06.13，按当时的记录保留。</p>
+  <p class="back"><a href="/tech/">返回技术</a></p>
+</article>
+
+    <footer class="site-footer">
+  <span>© 2015–2026 Alexander</span>
+  <a href="mailto:huang@reesun.xyz">huang@reesun.xyz</a>
+</footer>
 
   </div>
 </body>

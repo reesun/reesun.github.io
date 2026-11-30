@@ -1,0 +1,69 @@
+baseURL = "https://www.reesun.xyz/"
+locale = "zh-CN"
+title = "梦开始的地方"
+publishDir = "docs"
+uglyURLs = true
+disableHugoGeneratorInject = true
+disableKinds = ["taxonomy", "term"]
+
+[build]
+  [build.cleanDestinationDir]
+    enable = true
+
+[permalinks]
+  [permalinks.page]
+    tech = "/writing/:filename"
+    manage = "/writing/:filename"
+    essay = "/writing/:filename"
+    reading = "/writing/:filename"
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML"]
+  page = ["HTML"]
+
+[outputFormats.RSS]
+  baseName = "rss"
+  mediaType = "application/rss+xml"
+  rel = "alternate"
+
+[params]
+  description = "Alexander 的个人站点。技术架构笔记，以及 2015 到 2016 年留下的记录。"
+  author = "Alexander"
+  email = "huang@reesun.xyz"
+  github = "https://github.com/reesun"
+
+[[menus.main]]
+  name = "首页"
+  url = "/"
+  weight = 1
+
+[[menus.main]]
+  name = "技术"
+  url = "/tech/"
+  weight = 2
+
+[[menus.main]]
+  name = "管理"
+  url = "/manage/"
+  weight = 3
+
+[[menus.main]]
+  name = "随笔"
+  url = "/essay/"
+  weight = 4
+
+[[menus.main]]
+  name = "阅读"
+  url = "/reading/"
+  weight = 5
+
+[[menus.main]]
+  name = "GitHub"
+  url = "https://github.com/reesun"
+  weight = 6
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

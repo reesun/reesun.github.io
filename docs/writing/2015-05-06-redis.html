@@ -2,38 +2,34 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Redis配置说明 · 梦开始的地方</title>
-  <meta name="description" content="Redis 配置项说明：守护进程、持久化、主从和连接限制。">
-  <link rel="canonical" href="https://www.reesun.xyz/writing/2015-05-06-redis.html">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="alternate" type="application/rss+xml" title="梦开始的地方" href="/rss.xml">
-  <meta property="og:title" content="Redis配置说明 · 梦开始的地方">
-  <meta property="og:description" content="Redis 配置项说明：守护进程、持久化、主从和连接限制。">
-  <meta property="og:url" content="https://www.reesun.xyz/writing/2015-05-06-redis.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="梦开始的地方">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="stylesheet" href="/css/site.css?v=7">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redis配置说明 · 梦开始的地方</title>
+<meta name="description" content="Redis 配置项说明：守护进程、持久化、主从和连接限制。">
+<link rel="canonical" href="https://www.reesun.xyz/writing/2015-05-06-redis.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="梦开始的地方" href="/rss.xml">
+<meta property="og:title" content="Redis配置说明 · 梦开始的地方">
+<meta property="og:description" content="Redis 配置项说明：守护进程、持久化、主从和连接限制。">
+<meta property="og:url" content="https://www.reesun.xyz/writing/2015-05-06-redis.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="梦开始的地方">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="/css/site.css?v=7">
+
 </head>
 <body>
   <div class="page">
-<header class="site-header">
-    <a class="wordmark" href="/">Alexander</a>
-    <nav class="menu">
-      <a href="/">首页</a>
-      <a href="/tech/" aria-current="page">技术</a>
-      <a href="/manage/">管理</a>
-      <a href="/essay/">随笔</a>
-      <a href="/reading/">阅读</a>
-      <a href="https://github.com/reesun">GitHub</a>
-    </nav>
-  </header>
-  <article class="article">
-    <p class="meta"><a href="/tech/">技术</a> · <time datetime="2015-05-06">2015.05.06</time></p>
-    <h1>Redis配置说明</h1>
-    <div class="prose">
-<ul>
+    <header class="site-header">
+  <a class="wordmark" href="/">Alexander</a>
+  <nav class="menu"><a href="/">首页</a><a href="/tech/" aria-current="page">技术</a><a href="/manage/">管理</a><a href="/essay/">随笔</a><a href="/reading/">阅读</a><a href="https://github.com/reesun">GitHub</a></nav>
+</header>
+
+    
+<article class="article">
+  <p class="meta"><a href="/tech/">技术</a> · <time datetime="2015-05-06">2015.05.06</time></p>
+  <h1>Redis配置说明</h1>
+  <div class="prose">
+    <ul>
 <li><p>Redis默认不是以守护进程的方式运行，可以通过该配置项修改，使用yes启用守护进程</p>
 <pre><code>daemonize no</code></pre>
 </li>
@@ -62,10 +58,8 @@
 <pre><code>save &lt;seconds&gt; &lt;changes&gt;</code></pre>
 <p>Redis默认配置文件中提供了三个条件：</p>
 <pre><code>save 900 1
-
-save 300 10
-
-save 60 10000</code></pre>
+<p>save 300 10</p>
+<p>save 60 10000</code></pre></p>
 <p>分别表示900秒（15分钟）内有1个更改，300秒（5分钟）内有10个更改以及60秒内有10000个更改。</p>
 </li>
 <li><p>指定存储至本地数据库时是否压缩数据，默认为yes，Redis采用LZF压缩，如果为了节省CPU时间，可以关闭该选项，但会导致数据库文件变的巨大</p>
@@ -136,14 +130,16 @@ hash-max-zipmap-value 512</code></pre>
 <pre><code>include /path/to/local.conf</code></pre>
 </li>
 </ul>
-    </div>
-    <p class="colophon">写于 2015.05.06，按当时的记录保留。</p>
-    <p class="back"><a href="/tech/">返回技术</a></p>
-  </article>
-  <footer class="site-footer">
-    <span>© 2015–2026 Alexander</span>
-    <a href="mailto:huang@reesun.xyz">huang@reesun.xyz</a>
-  </footer>
+
+  </div>
+  <p class="colophon">写于 2015.05.06，按当时的记录保留。</p>
+  <p class="back"><a href="/tech/">返回技术</a></p>
+</article>
+
+    <footer class="site-footer">
+  <span>© 2015–2026 Alexander</span>
+  <a href="mailto:huang@reesun.xyz">huang@reesun.xyz</a>
+</footer>
 
   </div>
 </body>
